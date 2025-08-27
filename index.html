@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shivam Tours and Travels - Darbhanga, Bihar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+  /* General Styles */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+  }
+
+  /* Header Section */
+  header {
+    background: linear-gradient(135deg, #0077b6, #00b4d8);
+    color: white;
+    padding: 1.8rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  header p {
+    margin: 0.3rem 0 0 0;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #90e0efdd, #00b4d840), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80');
+    background-size: cover;
+    background-position: center;
+    color: #003049;
+    text-align: center;
+    padding: 5rem 1rem 6rem 1rem;
+  }
+
+  .hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.9);
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.5;
+    font-weight: 400;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+  }
+
+  /* Main Content Area */
+  main {
+    max-width: 1100px;
+    margin: 3rem auto 5rem auto;
+    padding: 0 1rem;
+  }
+
+  section {
+    margin-bottom: 4rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+    color: #0077b6;
+    margin-bottom: 1.2rem;
+    border-bottom: 3px solid #00b4d8;
+    display: inline-block;
+    padding-bottom: 4px;
+  }
+
+  /* About Section */
+  .about p {
+    max-width: 750px;
+    font-size: 1.1rem;
+  }
+
+  /* Tours and Services Section */
+  .tours-list, .services-list, .testimonials-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 1.7rem;
+  }
+
+  .tour-card, .service-card, .testimonial-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(0 115 182 / 0.15);
+    padding: 1.5rem 1.2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Adding hover effect for new card type */
+  .tour-card:hover, .service-card:hover, .testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgb(0 115 182 / 0.25);
+  }
+
+  .tour-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: #023e8a;
+  }
+
+  .tour-desc, .service-desc {
+    color: #444;
+    font-size: 1rem;
+  }
+
+  /* Book a Car Form Section */
+  .booking-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(0 115 182 / 0.15);
+  }
+
+  .booking-form-container h4 {
+    margin-bottom: 1.5rem;
+    color: #0077b6;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .booking-form-container label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+  }
+
+  .booking-form-container input,
+  .booking-form-container textarea,
+  .booking-form-container select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+
+  .booking-form-container input:focus,
+  .booking-form-container textarea:focus,
+  .booking-form-container select:focus {
+    outline: none;
+    border-color: #0077b6;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.2);
+  }
+
+  .booking-form-container button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(45deg, #0077b6, #00b4d8);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .booking-form-container button:hover {
+    background: linear-gradient(45deg, #005f91, #0093c4);
+    transform: translateY(-2px);
+  }
+
+  /* Testimonials Section */
+  .testimonial-text {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-author {
+    font-weight: 600;
+    color: #023e8a;
+  }
+
+  /* Contact Section */
+  .contact-info {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(0 115 182 / 0.15);
+    text-align: center;
+  }
+
+  .contact-info h4 {
+    margin-bottom: 1rem;
+    color: #0077b6;
+    font-weight: 600;
+  }
+
+  .contact-info p {
+    margin: 0.3rem 0;
+    font-size: 1.1rem;
+    color: #222;
+  }
+
+  .contact-info a {
+      color: #0077b6;
+      text-decoration: none;
+      transition: color 0.3s;
+  }
+
+  .contact-info a:hover {
+      color: #00b4d8;
+  }
+
+  /* Footer Section */
+  footer {
+    background: #006d77;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Welcome Pop-up Styles */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+
+  .popup-content {
+    background: white;
+    color: #333;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 80%;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+  }
+  
+  .popup-close:hover {
+    color: #555;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2rem;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+    }
+
+    .tours-list, .services-list, .testimonials-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Shivam Tours and Travels</h1>
+    <p>Discover Darbhanga, Bihar with us!</p>
+  </header>
+
+  <div id="welcome-popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="popup-close" onclick="closePopup()">×</span>
+      <h2>Welcome to our website!</h2>
+      <p>We are glad to have you here. Let us help you plan your perfect trip to Darbhanga, Bihar.</p>
+    </div>
+  </div>
+
+  <section class="hero" aria-label="Introduction hero section">
+    <h2>Explore the Beauty of Darbhanga & Bihar</h2>
+    <p>Your trusted partner for memorable tours, comfortable travel, and unforgettable experiences.</p>
+  </section>
+
+  <main>
+    <section class="about" id="about" aria-label="About Shivam Tours and Travels">
+      <h3>About Us</h3>
+      <p>
+        Founded with a passion to showcase the stunning culture and heritage of Darbhanga and Bihar, <strong>Shivam Tours and Travels</strong> offers trusted, friendly, and affordable travel solutions tailored to your needs. Whether you want to explore the historical landmarks, dive into the vibrant traditions, or seek spiritual solace - we bring you the best experiences.
+      </p>
+    </section>
+
+    <section class="popular-tours" id="tours" aria-label="Popular tours in Darbhanga and Bihar">
+      <h3>Popular Tours</h3>
+      <div class="tours-list">
+        <article class="tour-card" tabindex="0">
+          <h4 class="tour-title">Darbhanga Heritage Walk</h4>
+          <p class="tour-desc">Discover the rich history and architectural marvels of Darbhanga city, including palaces, temples, and cultural hotspots.</p>
+        </article>
+        <article class="tour-card" tabindex="0">
+          <h4 class="tour-title">Mithila Art & Culture Tour</h4>
+          <p class="tour-desc">Experience the traditional Mithila arts, including Madhubani painting workshops and visits to local artisans.</p>
+        </article>
+        <article class="tour-card" tabindex="0">
+          <h4 class="tour-title">Bodh Gaya Spiritual Journey</h4>
+          <p class="tour-desc">A peaceful pilgrimage to Bodh Gaya, the place of Buddha's enlightenment, with guided meditation sessions.</p>
+        </article>
+        <article class="tour-card" tabindex="0">
+          <h4 class="tour-title">Nalanda & Rajgir Historical Tour</h4>
+          <p class="tour-desc">Explore ancient ruins, Buddhist heritage sites, and natural beauty in the historic towns of Nalanda and Rajgir.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-label="Services offered by Shivam Tours and Travels">
+      <h3>Our Services</h3>
+      <div class="services-list">
+        <article class="service-card" tabindex="0">
+          <h4 class="service-title">Customized Tour Packages</h4>
+          <p class="service-desc">Tailored itineraries based on your interests and preferences, ensuring a unique travel experience.</p>
+        </article>
+        <article class="service-card" tabindex="0">
+          <h4 class="service-title">Transport & Vehicle Rentals</h4>
+          <p class="service-desc">Comfortable and reliable travel with our fleet of cars, buses, and chauffeur services.</p>
+        </article>
+        <article class="service-card" tabindex="0">
+          <h4 class="service-title">Hotel Booking Assistance</h4>
+          <p class="service-desc">Get help with booking the best accommodation options fitting your budget and taste.</p>
+        </article>
+        <article class="service-card" tabindex="0">
+          <h4 class="service-title">Local Guide Services</h4>
+          <p class="service-desc">Experienced guides providing in-depth knowledge and enhancing your tour experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="book-car" id="book-car" aria-label="Book a car with us">
+        <h3>Book a Car</h3>
+        <div class="booking-form-container">
+            <h4>Send us your booking details</h4>
+            <form id="contact-form" action="https://formspree.io/f/mdklowpl" method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="Full Name" placeholder="Your Name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="Email" placeholder="Your Email" required>
+                
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="Mobile Number" placeholder="Your Mobile Number" required>
+
+                <label for="car-type">Preferred Car Type</label>
+                <select id="car-type" name="Car Type" required>
+                    <option value="" disabled selected>Select a car type</option>
+                    <option value="Sedan">Sedan (e.g., Swift Dzire, Etios)</option>
+                    <option value="SUV">SUV (e.g., Innova, Ertiga)</option>
+                    <option value="Scorpio">Scorpio</option>
+                    <option value="Bus">Bus (e.g., Tempo Traveller, Mini Bus)</option>
+                </select>
+
+                <label for="pickup">Pickup Location</label>
+                <input type="text" id="pickup" name="Pickup Location" placeholder="e.g., Darbhanga Railway Station" required>
+
+                <label for="destination">Destination</label>
+                <input type="text" id="destination" name="Destination" placeholder="e.g., Bodh Gaya" required>
+
+                <label for="date">Date of Journey</label>
+                <input type="date" id="date" name="Date of Journey" required>
+
+                <label for="time">Pickup Time (IST)</label>
+                <input type="time" id="time" name="Pickup Time" required>
+
+                <input type="hidden" name="Submission Time (IST)" id="submission-time">
+
+                <label for="message">Additional Notes</label>
+                <textarea id="message" name="Additional Notes" rows="4" placeholder="Any specific requirements or queries?"></textarea>
+
+                <button type="submit">Send Booking Request</button>
+            </form>
+            <div id="status-message"></div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials" aria-label="What our customers say">
+        <h3>What Our Customers Say</h3>
+        <div class="testimonials-list">
+            <article class="testimonial-card" tabindex="0">
+                <p class="testimonial-text">"Shivam Tours and Travels provided us with an unforgettable experience. The car was clean, and the driver was very professional and knowledgeable about the local area. Highly recommended!"</p>
+                <p class="testimonial-author">- Priya Sharma, Patna</p>
+            </article>
+            <article class="testimonial-card" tabindex="0">
+                <p class="testimonial-text">"Our trip to Bodh Gaya was seamless thanks to their excellent service. They took care of every detail, from comfortable travel to great recommendations. Will definitely book again!"</p>
+                <p class="testimonial-author">- Rahul Kumar, New Delhi</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact" id="contact" aria-label="Contact Shivam Tours and Travels">
+      <h3>Contact Us</h3>
+      <div class="contact-info">
+        <h4>Shivam Tours and Travels</h4>
+        <p><strong>Mobile:</strong> <a href="tel:+919341670060" style="color:#0077b6; text-decoration:none;">+91 9341670060</a>, <a href="tel:+919304037723" style="color:#0077b6; text-decoration:none;">+91 9304037723</a></p>
+        <p><strong>Email:</strong> <a href="mailto:jha182943@gmail.com" style="color:#0077b6; text-decoration:none;">jha182943@gmail.com</a></p>
+        <p>We are here to help you plan your perfect trip. Reach out to us with your queries!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2024 Shivam Tours and Travels - Darbhanga, Bihar. All rights reserved.
+  </footer>
+  
+  <script>
+    // Get the current date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
+    // Set the min attribute for the date input to today's date
+    document.getElementById("date").setAttribute('min', today);
+
+    // Form submission handling for a confirmation message
+    const form = document.getElementById('contact-form');
+    const statusMessage = document.getElementById('status-message');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+
+        // Get the current date and time
+        const now = new Date();
+
+        // Get day, date, month, and year
+        const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        const weekday = weekdays[now.getDay()];
+        const day = now.getDate();
+        const month = months[now.getMonth()];
+        const year = now.getFullYear();
+        
+        let hours = now.getHours();
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        const seconds = now.getSeconds().toString().padStart(2, '0');
+        
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12; // the hour '0' should be '12'
+        
+        // Corrected line: Removed the comma after the day
+        const submittedTime = `${weekday}, ${month} ${day} ${year} at ${hours}:${minutes}:${seconds} ${ampm} IST`;
+
+        // Add the submission time to the form data
+        const formData = new FormData(form);
+        formData.append('Submission Time (IST)', submittedTime);
+
+        // Use a simple fetch to submit the form data to Formspree
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                statusMessage.innerHTML = 'Booking request sent successfully! We will contact you soon.';
+                statusMessage.style.color = '#006d77';
+                form.reset(); // Reset the form fields
+            } else {
+                response.json().then(data => {
+                    if (Object.hasOwn(data, 'errors')) {
+                        statusMessage.innerHTML = data.errors.map(error => error.message).join(", ");
+                    } else {
+                        statusMessage.innerHTML = 'There was an error sending your booking request.';
+                    }
+                    statusMessage.style.color = '#d00000';
+                }).catch(() => {
+                    statusMessage.innerHTML = 'There was an unexpected error. Please try again later.';
+                    statusMessage.style.color = '#d00000';
+                });
+            }
+        }).catch(() => {
+            statusMessage.innerHTML = 'Could not connect to the server. Please check your internet connection.';
+            statusMessage.style.color = '#d00000';
+        });
+    });
+
+    // Handle welcome pop-up
+    function closePopup() {
+        document.getElementById('welcome-popup').style.display = 'none';
+    }
+
+  </script>
+</body>
+</html>
